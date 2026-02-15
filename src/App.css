@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
+
+:root {
+  --green: #33ff33;
+  --green-dim: #1a8c1a;
+  --amber: #ffb000;
+  --amber-dim: #996a00;
+  --bg: #0a0a0a;
+  --surface: #111;
+  --border: #333;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--green);
+  font-family: 'Fira Code', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+/* Scanline overlay */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.15) 0px,
+    rgba(0,0,0,0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* CRT curvature effect on terminal */
+.terminal-window {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 0 60px rgba(51,255,51,0.08),
+    inset 0 0 80px rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+.term-green { color: var(--green); }
+.term-amber { color: var(--amber); }
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 10px currentColor;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+  letter-spacing: 0.1em;
+}
+
+/* Blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.blink { animation: blink 1s step-end infinite; }
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.control-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mode-toggle, .color-toggle {
+  display: flex;
+  gap: 0;
+}
+
+.mode-toggle button, .color-toggle button {
+  background: var(--surface);
+  color: #666;
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.mode-toggle button:first-child,
+.color-toggle button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.mode-toggle button:last-child,
+.color-toggle button:last-child {
+  border-radius: 0 4px 4px 0;
+  border-left: none;
+}
+
+.mode-toggle button.active {
+  background: var(--green-dim);
+  color: #000;
+  border-color: var(--green);
+}
+
+.color-toggle .green-btn.active {
+  background: var(--green-dim);
+  color: #000;
+  border-color: var(--green);
+}
+
+.color-toggle .amber-btn.active {
+  background: var(--amber-dim);
+  color: #000;
+  border-color: var(--amber);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--green);
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 8px rgba(51,255,51,0.2);
+}
+
+.font-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--green);
+  padding: 0.5rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.font-select option {
+  background: #111;
+}
+
+/* Image controls */
+.image-controls {
+  align-items: center;
+}
+
+.upload-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--green);
+  padding: 0.5rem 1rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+.upload-btn:hover {
+  border-color: var(--green);
+  box-shadow: 0 0 8px rgba(51,255,51,0.2);
+}
+
+.slider-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.slider-group input[type="range"] {
+  accent-color: var(--green);
+  width: 120px;
+}
+
+.checkbox-label {
+  font-size: 0.75rem;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  accent-color: var(--green);
+}
+
+/* Terminal window */
+.terminal-titlebar {
+  background: #1a1a1a;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.terminal-title {
+  color: #555;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.terminal-body {
+  background: var(--bg);
+  padding: 1rem;
+  min-height: 200px;
+  max-height: 70vh;
+  overflow: auto;
+  position: relative;
+}
+
+.ascii-output {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.6rem;
+  line-height: 1.15;
+  white-space: pre;
+  text-shadow: 0 0 5px currentColor;
+  overflow-x: auto;
+}
+
+.color-row {
+  display: block;
+  height: 1.15em;
+  white-space: pre;
+}
+
+.color-row span {
+  text-shadow: none;
+}
+
+.placeholder {
+  color: #444;
+  font-style: italic;
+}
+
+.cursor {
+  font-size: 0.75rem;
+  text-shadow: 0 0 5px currentColor;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--green);
+  padding: 0.5rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+.actions button:hover:not(:disabled) {
+  border-color: var(--green);
+  box-shadow: 0 0 10px rgba(51,255,51,0.2);
+  text-shadow: 0 0 5px var(--green);
+}
+
+.actions button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Footer */
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: #333;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app { padding: 1rem 0.5rem; }
+  header h1 { font-size: 1.1rem; }
+  .ascii-output { font-size: 0.4rem; }
+  .control-row { flex-direction: column; align-items: stretch; }
+  .mode-toggle, .color-toggle { width: 100%; }
+  .mode-toggle button, .color-toggle button { flex: 1; }
+  .slider-group { width: 100%; }
+  .slider-group input[type="range"] { flex: 1; }
+}
